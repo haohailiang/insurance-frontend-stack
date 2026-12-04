@@ -1,0 +1,31 @@
+{
+  "measuredAt": "2026-12-04T15:32:51.511Z",
+  "environment": {
+    "node": "v26.13.0",
+    "pnpm": "9.15.4",
+    "platform": "win32-x64"
+  },
+  "buildMs": 15250,
+  "bundles": {
+    "admin": {
+      "files": 16,
+      "rawKB": 1397.7,
+      "gzipKB": 394.3
+    },
+    "admin-webpack-vue2": {
+      "files": 12,
+      "rawKB": 1172.6,
+      "gzipKB": 293.5
+    },
+    "admin-webpack-react": {
+      "files": 5,
+      "rawKB": 957,
+      "gzipKB": 298.5
+    },
+    "h5": {
+      "files": 10,
+      "rawKB": 363.7,
+      "gzipKB": 118.2
+    }
+  }
+}

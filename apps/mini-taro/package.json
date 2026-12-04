@@ -1,0 +1,31 @@
+{
+  "name": "mini-taro",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:weapp": "taro build --type weapp --watch",
+    "dev:h5": "taro build --type h5 --watch",
+    "build:weapp": "taro build --type weapp",
+    "build:h5": "taro build --type h5",
+    "build": "taro build --type h5"
+  },
+  "dependencies": {
+    "@portfolio/shared": "workspace:*",
+    "@tarojs/components": "^4.1.0",
+    "@tarojs/react": "^4.1.0",
+    "@tarojs/runtime": "^4.1.0",
+    "@tarojs/taro": "^4.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tarojs/cli": "^4.1.0",
+    "babel-preset-taro": "^4.1.0",
+    "@tarojs/plugin-framework-react": "^4.1.0",
+    "@tarojs/plugin-platform-h5": "^4.1.0",
+    "@tarojs/plugin-platform-weapp": "^4.1.0",
+    "@tarojs/webpack5-runner": "^4.1.0",
+    "less": "^4.2.0",
+    "webpack": "5.91.0"
+  }
+}

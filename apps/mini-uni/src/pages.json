@@ -1,0 +1,23 @@
+{
+  "pages": [
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "保单服务" } },
+    { "path": "pages/login/login", "style": { "navigationBarTitleText": "登录" } }
+  ],
+  "subPackages": [
+    {
+      "root": "pages/policy",
+      "pages": [
+        { "path": "list/list", "style": { "navigationBarTitleText": "保单查询" } },
+        { "path": "detail/detail", "style": { "navigationBarTitleText": "保单详情" } }
+      ]
+    },
+    {
+      "root": "pages/claim",
+      "pages": [{ "path": "report/report", "style": { "navigationBarTitleText": "理赔报案" } }]
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": { "network": "all", "packages": ["pages/policy"] }
+  },
+  "globalStyle": { "backgroundColor": "#f5f7fa" }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@portfolio/bff-egg",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "egg dev",
+    "start": "egg start",
+    "build": "node -e \"console.log('egg: no build step')\""
+  },
+  "dependencies": {
+    "@portfolio/shared": "workspace:*",
+    "egg": "^4.0.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

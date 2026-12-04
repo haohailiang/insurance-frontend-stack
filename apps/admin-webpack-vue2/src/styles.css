@@ -1,0 +1,15 @@
+html, body, #app { height: 100%; margin: 0; }
+.layout { height: 100%; }
+.aside { background: #001529; }
+.logo { height: 60px; line-height: 60px; text-align: center; color: #fff; font-weight: 600; }
+.header { background: #fff; display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.header span { margin-right: auto; font-weight: 600; }
+.toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
+.viewport { overflow: auto; border: 1px solid #e5e7eb; background: #fff; }
+.vrow { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; border-bottom: 1px solid #f1f5f9; padding: 0 8px; font-size: 13px; overflow: hidden; }
+.skeleton { display: grid; gap: 8px; }
+.sk-row { height: 48px; background: #eef2f7; border-radius: 6px; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .5; } }
+.foot { color: #6b7280; font-size: 12px; margin-top: 8px; }
+.login { height: 100%; display: grid; place-items: center; background: #eef2ff; }
+.card { width: 380px; text-align: center; }

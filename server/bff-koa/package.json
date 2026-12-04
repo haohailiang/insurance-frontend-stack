@@ -1,0 +1,17 @@
+{
+  "name": "@portfolio/bff-koa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@portfolio/shared": "workspace:*",
+    "jsonwebtoken": "^9.0.2",
+    "koa": "^2.15.4",
+    "koa-bodyparser": "^4.4.1",
+    "koa-router": "^12.0.1"
+  }
+}

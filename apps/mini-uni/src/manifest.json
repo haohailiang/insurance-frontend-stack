@@ -1,0 +1,12 @@
+{
+  "name": "保单服务(uni-app)",
+  "appid": "__UNI__XINZHI",
+  "description": "保单查询与理赔报案",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "mp-weixin": {
+    "appid": "touristappid",
+    "setting": { "urlCheck": false, "es6": true, "postcss": true }
+  },
+  "h5": { "title": "保单服务" }
+}

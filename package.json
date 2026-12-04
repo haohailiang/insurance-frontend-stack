@@ -1,0 +1,39 @@
+{
+  "name": "insurance-frontend-stack",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "workspaces": ["apps/*", "packages/*", "server/*"],
+  "scripts": {
+    "lint": "eslint . --ext .js,.jsx,.vue",
+    "format": "prettier --write \"**/*.{js,jsx,vue,json,md,css}\"",
+    "build": "pnpm -r build",
+    "measure": "node scripts/measure.mjs",
+    "dev:admin": "pnpm --filter admin dev",
+    "dev:h5": "pnpm --filter h5 dev",
+    "dev:bff-koa": "pnpm --filter @portfolio/bff-koa dev",
+    "dev:bff-egg": "pnpm --filter @portfolio/bff-egg dev",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.5.0",
+    "@commitlint/config-conventional": "^19.5.0",
+    "eslint": "^8.57.1",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "eslint-plugin-vue": "^9.27.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.10",
+    "prettier": "^3.3.3",
+    "vue-eslint-parser": "^9.4.3"
+  },
+  "lint-staged": {
+    "*.{js,jsx,vue}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css}": [
+      "prettier --write"
+    ]
+  }
+}
