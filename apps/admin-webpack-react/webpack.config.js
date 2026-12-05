@@ -1,15 +1,15 @@
-const path = require('node:path')
-const HtmlWebpackPlugin = require('html-webpack-plugin')
-const TerserPlugin = require('terser-webpack-plugin')
-const CompressionPlugin = require('compression-webpack-plugin')
+const path = require('node:path');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const TerserPlugin = require('terser-webpack-plugin');
+const CompressionPlugin = require('compression-webpack-plugin');
 
-const useCdn = process.env.USE_CDN === '1'
+const useCdn = process.env.USE_CDN === '1';
 const cdnScripts = [
   '<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>',
   '<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>',
   '<script src="https://unpkg.com/react-router-dom@6.28.0/umd/react-router-dom.min.js"></script>',
   '<link rel="stylesheet" href="https://unpkg.com/antd@5.22.2/dist/antd.min.css" />'
-].join('\n    ')
+].join('\n    ');
 
 module.exports = {
   entry: './src/main.jsx',
@@ -20,9 +20,19 @@ module.exports = {
     clean: true,
     publicPath: '/'
   },
-  resolve: { extensions: ['.js', '.jsx', '.json'] },
+  resolve: {
+    extensions: ['.js', '.jsx', '.json'],
+    alias: {
+      '@portfolio/lowcode/schema': path.resolve(__dirname, '../../packages/lowcode/src/schema.js')
+    }
+  },
   externals: useCdn
-    ? { react: 'React', 'react-dom': 'ReactDOM', 'react-router-dom': 'ReactRouterDOM', antd: 'antd' }
+    ? {
+        react: 'React',
+        'react-dom': 'ReactDOM',
+        'react-router-dom': 'ReactRouterDOM',
+        antd: 'antd'
+      }
     : {},
   module: {
     rules: [
@@ -66,8 +76,16 @@ module.exports = {
     splitChunks: {
       chunks: 'all',
       cacheGroups: {
-        react: { test: /[\\/]node_modules[\\/](react|react-dom|react-router-dom|scheduler)[\\/]/, name: 'react-vendor', priority: 20 },
-        antd: { test: /[\\/]node_modules[\\/](antd|@ant-design|rc-)[\\/]/, name: 'antd-vendor', priority: 15 },
+        react: {
+          test: /[\\/]node_modules[\\/](react|react-dom|react-router-dom|scheduler)[\\/]/,
+          name: 'react-vendor',
+          priority: 20
+        },
+        antd: {
+          test: /[\\/]node_modules[\\/](antd|@ant-design|rc-)[\\/]/,
+          name: 'antd-vendor',
+          priority: 15
+        },
         common: { minChunks: 2, name: 'common', priority: 5, reuseExistingChunk: true }
       }
     }
@@ -76,6 +94,6 @@ module.exports = {
     port: 3003,
     hot: true,
     historyApiFallback: true,
-    proxy: { '/api': { target: 'http://localhost:3001', changeOrigin: true } }
+    proxy: [{ context: ['/api'], target: 'http://localhost:3001', changeOrigin: true }]
   }
-}
+};
