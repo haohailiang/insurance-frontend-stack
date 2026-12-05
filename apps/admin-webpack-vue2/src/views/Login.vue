@@ -10,13 +10,17 @@
 </template>
 
 <script>
-import { login } from '../store/auth'
+import { isNavigationFailure } from 'vue-router';
+import { login } from '../store/auth';
 export default {
   methods: {
     async enter(role) {
-      await login(role)
-      this.$router.replace(this.$route.query.redirect || '/dashboard')
+      await login(role);
+      const redirect = this.$route.query.redirect || '/dashboard';
+      this.$router.replace(redirect).catch((error) => {
+        if (!isNavigationFailure(error)) throw error;
+      });
     }
   }
-}
+};
 </script>

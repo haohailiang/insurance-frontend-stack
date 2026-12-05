@@ -1,10 +1,10 @@
-import Vue from 'vue'
-import Router from 'vue-router'
-import { auth, loadPermissions } from '../store/auth'
-import { getToken } from '../api'
-import Layout from '../views/Layout.vue'
+import Vue from 'vue';
+import Router from 'vue-router';
+import { auth, loadPermissions } from '../store/auth';
+import { getToken } from '../api';
+import Layout from '../views/Layout.vue';
 
-Vue.use(Router)
+Vue.use(Router);
 
 const components = {
   '/policy/list': () => import('../views/PolicyList.vue'),
@@ -12,7 +12,7 @@ const components = {
   '/system/user': () => import('../views/SystemPage.vue'),
   '/system/role': () => import('../views/SystemPage.vue'),
   '/lowcode': () => import('../views/Lowcode.vue')
-}
+};
 
 const router = new Router({
   mode: 'history',
@@ -33,7 +33,7 @@ const router = new Router({
       ]
     }
   ]
-})
+});
 
 function menuToRoutes(menus) {
   return menus.flatMap((menu) => {
@@ -46,24 +46,32 @@ function menuToRoutes(menus) {
             meta: { title: menu.title, permission: menu.permission }
           }
         ]
-      : []
-    return [...own, ...(menu.children ? menuToRoutes(menu.children) : [])]
-  })
+      : [];
+    return [...own, ...(menu.children ? menuToRoutes(menu.children) : [])];
+  });
+}
+
+function addDynamicRoute(route) {
+  if (router.getRoutes().some((item) => item.name === route.name)) return false;
+  router.matcher.addRoute('Layout', route);
+  return true;
 }
 
 router.beforeEach(async (to, from, next) => {
-  auth.token = getToken()
-  if (to.meta.public) return next()
-  if (!auth.token) return next({ path: '/login', query: { redirect: to.fullPath } })
+  auth.token = getToken();
+  if (to.meta.public) return next();
+  if (!auth.token) return next({ path: '/login', query: { redirect: to.fullPath } });
   if (!auth.loaded) {
-    await loadPermissions()
+    await loadPermissions();
+    let addedRoute = false;
     for (const route of menuToRoutes(auth.menus)) {
-      if (!router.options.routes.some((item) => item.name === route.name)) router.addRoute('Layout', route)
+      if (addDynamicRoute(route)) addedRoute = true;
     }
-    return next({ ...to, replace: true })
+    if (addedRoute && to.matched.length === 0) return next({ ...to, replace: true });
+    return next();
   }
-  if (to.meta.permission && !auth.codes.includes(to.meta.permission)) return next('/403')
-  next()
-})
+  if (to.meta.permission && !auth.codes.includes(to.meta.permission)) return next('/403');
+  next();
+});
 
-export default router
+export default router;

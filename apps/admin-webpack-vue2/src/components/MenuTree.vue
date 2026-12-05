@@ -11,10 +11,8 @@
 </template>
 
 <script>
-import MenuTree from './MenuTree.vue'
 export default {
   name: 'MenuTree',
-  components: { MenuTree },
   props: { menus: { type: Array, default: () => [] } }
-}
+};
 </script>
