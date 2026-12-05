@@ -1,6 +1,10 @@
-import { defineConfig } from 'vite'
-import uni from '@dcloudio/vite-plugin-uni'
+import { defineConfig } from 'vite';
+import uni from '@dcloudio/vite-plugin-uni';
 
 export default defineConfig({
-  plugins: [uni()]
-})
+  plugins: [uni()],
+  server: {
+    port: 5175,
+    strictPort: true
+  }
+});

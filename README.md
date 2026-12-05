@@ -23,18 +23,18 @@ flowchart LR
 
 ## 二、模块职责
 
-| 包 | 技术栈 | 职责 |
-| --- | --- | --- |
-| `apps/admin` | Vue3 + Vite + Element Plus | 主作品：工程化底座、动态权限、10 万行虚拟表格、ProTable/ProForm、Schema 渲染与出码 |
-| `apps/admin-webpack-vue2` | Vue2 + Webpack5 + Element UI | Webpack 构建对照 + Vue2 组件库对照，实现同功能子集 |
-| `apps/admin-webpack-react` | React18 + Webpack5 + Ant Design | Webpack 构建对照 + React 组件库对照，实现同功能子集 |
-| `apps/mini-uni` | uni-app（Vue3） | 保单查询/理赔报案，分包预下载、条件编译、分片续传 |
-| `apps/mini-taro` | Taro4 + React | 同功能实现，用于框架差异对比 |
-| `apps/h5` | Vue3 + Vite3 + Vant4 | BFF 能力的 H5 端实现，含 dev mock 开关 |
-| `packages/lowcode` | Vue3 渲染函数 | JSON Schema 渲染器（联动/校验/栅格）与 `.vue` 出码 |
-| `packages/shared` | ESM + CJS 双入口 | 菜单树、权限码、mock 数据、统一响应、上传分片/断点续传工具 |
-| `server/bff-koa` | Koa2 + JWT | 洋葱模型中间件、统一响应、接口聚合、错误码 |
-| `server/bff-egg` | Egg4 + JWT | 约定式分层（middleware/controller/service），同等响应契约 |
+| 包                         | 技术栈                          | 职责                                                                               |
+| -------------------------- | ------------------------------- | ---------------------------------------------------------------------------------- |
+| `apps/admin`               | Vue3 + Vite + Element Plus      | 主作品：工程化底座、动态权限、10 万行虚拟表格、ProTable/ProForm、Schema 渲染与出码 |
+| `apps/admin-webpack-vue2`  | Vue2 + Webpack5 + Element UI    | Webpack 构建对照 + Vue2 组件库对照，实现同功能子集                                 |
+| `apps/admin-webpack-react` | React18 + Webpack5 + Ant Design | Webpack 构建对照 + React 组件库对照，实现同功能子集                                |
+| `apps/mini-uni`            | uni-app（Vue3）                 | 保单查询/理赔报案，分包预下载、条件编译、分片续传                                  |
+| `apps/mini-taro`           | Taro4 + React                   | 同功能实现，用于框架差异对比                                                       |
+| `apps/h5`                  | Vue3 + Vite3 + Vant4            | BFF 能力的 H5 端实现，含 dev mock 开关                                             |
+| `packages/lowcode`         | Vue3 渲染函数                   | JSON Schema 渲染器（联动/校验/栅格）与 `.vue` 出码                                 |
+| `packages/shared`          | ESM + CJS 双入口                | 菜单树、权限码、mock 数据、统一响应、上传分片/断点续传工具                         |
+| `server/bff-koa`           | Koa2 + JWT                      | 洋葱模型中间件、统一响应、接口聚合、错误码                                         |
+| `server/bff-egg`           | Egg4 + JWT                      | 约定式分层（middleware/controller/service），同等响应契约                          |
 
 ## 三、快速开始
 
@@ -43,43 +43,45 @@ pnpm install                       # 安装 10 个包的依赖
 pnpm dev:admin                     # 主中后台 http://localhost:5173
 pnpm --filter admin-webpack-vue2 dev   # http://localhost:3002
 pnpm --filter admin-webpack-react dev  # http://localhost:3003
-pnpm --filter mini-uni dev:h5      # uni-app H5
+pnpm --filter mini-uni dev:h5      # uni-app H5 http://localhost:5175
 pnpm --filter mini-uni dev:mp-weixin   # 微信开发者工具打开 dist/dev/mp-weixin
-pnpm --filter mini-taro dev:h5     # Taro H5
-pnpm dev:h5                        # Vite3 + Vant4 H5，内置 mock
+pnpm --filter mini-taro dev:h5     # Taro H5 http://localhost:10086/
+pnpm dev:h5                        # Vite3 + Vant4 H5 http://localhost:5174，内置 mock
 pnpm dev:bff-koa                   # http://localhost:3001
 pnpm dev:bff-egg                   # http://localhost:3002（与 vue2 admin 端口冲突时改 PORT）
 pnpm lint                          # ESLint 全仓库
 pnpm measure                       # 全量构建 + 真实指标写入 docs/metrics.*
 ```
 
+> 前端 H5 开发端口已固定：`admin` 5173、`apps/h5` 5174、`mini-uni` 5175，均开启 `strictPort`，端口被占用时会直接报错。
+>
 > `apps/h5` 默认 `VITE_USE_MOCK=1`，无需后端即可演示；设为 `0` 时走代理到 Koa BFF。
 
 ## 四、作品与 JD 对应关系
 
-| JD | 交付位置 |
-| --- | --- |
-| 1 工程化/构建优化 | `apps/admin/vite.config.js`、两个 Webpack 配置、`docs/build-compare.md` |
-| 2 动态权限 | `apps/admin/src/router`、`src/directives/permission.js`、`packages/shared` 菜单树 |
-| 3 性能/大数据 | `apps/admin/src/components/ProTable.vue`、`docs/metrics.md` |
-| 4 小程序 | `apps/mini-uni`、`apps/mini-taro`、`docs/uni-vs-taro.md` |
-| 5 低代码 | `packages/lowcode` |
-| 6 组件封装/BFF | `ProTable`/`ProForm`、`server/bff-koa`、`server/bff-egg` |
+| JD                | 交付位置                                                                          |
+| ----------------- | --------------------------------------------------------------------------------- |
+| 1 工程化/构建优化 | `apps/admin/vite.config.js`、两个 Webpack 配置、`docs/build-compare.md`           |
+| 2 动态权限        | `apps/admin/src/router`、`src/directives/permission.js`、`packages/shared` 菜单树 |
+| 3 性能/大数据     | `apps/admin/src/components/ProTable.vue`、`docs/metrics.md`                       |
+| 4 小程序          | `apps/mini-uni`、`apps/mini-taro`、`docs/uni-vs-taro.md`                          |
+| 5 低代码          | `packages/lowcode`                                                                |
+| 6 组件封装/BFF    | `ProTable`/`ProForm`、`server/bff-koa`、`server/bff-egg`                          |
 
 ## 五、项目截图（占位，待补充）
 
 > 以下为截图占位记录，后续补充实际图片到 `docs/screenshots/` 并取消注释即可展示。
 
-| 项目 | 截图占位路径 | 内容 | 状态 |
-| --- | --- | --- | --- |
-| `apps/admin` | `docs/screenshots/admin-dashboard.png` | 工作台与真实指标 | 待补充 |
-| `apps/admin` | `docs/screenshots/admin-policy-list.png` | 10 万行虚拟表格 | 待补充 |
-| `apps/admin` | `docs/screenshots/admin-lowcode.png` | Schema 渲染与出码 | 待补充 |
-| `apps/admin-webpack-vue2` | `docs/screenshots/admin-webpack-vue2.png` | Vue2 + Webpack5 对照页 | 待补充 |
+| 项目                       | 截图占位路径                               | 内容                      | 状态   |
+| -------------------------- | ------------------------------------------ | ------------------------- | ------ |
+| `apps/admin`               | `docs/screenshots/admin-dashboard.png`     | 工作台与真实指标          | 待补充 |
+| `apps/admin`               | `docs/screenshots/admin-policy-list.png`   | 10 万行虚拟表格           | 待补充 |
+| `apps/admin`               | `docs/screenshots/admin-lowcode.png`       | Schema 渲染与出码         | 待补充 |
+| `apps/admin-webpack-vue2`  | `docs/screenshots/admin-webpack-vue2.png`  | Vue2 + Webpack5 对照页    | 待补充 |
 | `apps/admin-webpack-react` | `docs/screenshots/admin-webpack-react.png` | React18 + Webpack5 对照页 | 待补充 |
-| `apps/mini-uni` | `docs/screenshots/mini-uni.png` | 小程序首页与分包入口 | 待补充 |
-| `apps/mini-taro` | `docs/screenshots/mini-taro.png` | Taro 同功能页面 | 待补充 |
-| `apps/h5` | `docs/screenshots/h5-claim.png` | Vant4 理赔报案与上传进度 | 待补充 |
+| `apps/mini-uni`            | `docs/screenshots/mini-uni.png`            | 小程序首页与分包入口      | 待补充 |
+| `apps/mini-taro`           | `docs/screenshots/mini-taro.png`           | Taro 同功能页面           | 待补充 |
+| `apps/h5`                  | `docs/screenshots/h5-claim.png`            | Vant4 理赔报案与上传进度  | 待补充 |
 
 <!--
 ![admin 工作台](docs/screenshots/admin-dashboard.png)
