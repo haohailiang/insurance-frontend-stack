@@ -1,4 +1,8 @@
-# insurance-frontend-stack（新致软件前端作品集 · pnpm workspace monorepo）
+# insurance-frontend-stack（保险业务前端能力验证 · pnpm workspace monorepo）
+
+[GitHub Pages 在线演示](https://haohailiang.github.io/insurance-frontend-stack/)
+
+> 演示站点由 `.github/workflows/deploy-pages.yml` 在推送 `main` 分支时自动构建并部署（`apps/admin`）。
 
 面向保险保单业务的前端能力展示仓库：三个中后台构建方案、两套小程序框架、一个 H5 端、一个低代码渲染器、两个 BFF 实现。所有项目共享同一份业务语义（保单、理赔、权限码），便于逐项对比。
 
@@ -62,7 +66,28 @@ pnpm measure                       # 全量构建 + 真实指标写入 docs/metr
 | 5 低代码 | `packages/lowcode` |
 | 6 组件封装/BFF | `ProTable`/`ProForm`、`server/bff-koa`、`server/bff-egg` |
 
-## 五、对比与指标文档
+## 五、项目截图（占位，待补充）
+
+> 以下为截图占位记录，后续补充实际图片到 `docs/screenshots/` 并取消注释即可展示。
+
+| 项目 | 截图占位路径 | 内容 | 状态 |
+| --- | --- | --- | --- |
+| `apps/admin` | `docs/screenshots/admin-dashboard.png` | 工作台与真实指标 | 待补充 |
+| `apps/admin` | `docs/screenshots/admin-policy-list.png` | 10 万行虚拟表格 | 待补充 |
+| `apps/admin` | `docs/screenshots/admin-lowcode.png` | Schema 渲染与出码 | 待补充 |
+| `apps/admin-webpack-vue2` | `docs/screenshots/admin-webpack-vue2.png` | Vue2 + Webpack5 对照页 | 待补充 |
+| `apps/admin-webpack-react` | `docs/screenshots/admin-webpack-react.png` | React18 + Webpack5 对照页 | 待补充 |
+| `apps/mini-uni` | `docs/screenshots/mini-uni.png` | 小程序首页与分包入口 | 待补充 |
+| `apps/mini-taro` | `docs/screenshots/mini-taro.png` | Taro 同功能页面 | 待补充 |
+| `apps/h5` | `docs/screenshots/h5-claim.png` | Vant4 理赔报案与上传进度 | 待补充 |
+
+<!--
+![admin 工作台](docs/screenshots/admin-dashboard.png)
+![admin 保单列表](docs/screenshots/admin-policy-list.png)
+![admin 低代码](docs/screenshots/admin-lowcode.png)
+-->
+
+## 六、对比与指标文档
 
 - `docs/metrics.md`：首屏、包体积、构建耗时的实测记录
 - `docs/build-compare.md`：Vite 与两个 Webpack5 项目的构建对比
@@ -72,6 +97,6 @@ pnpm measure                       # 全量构建 + 真实指标写入 docs/metr
 - `docs/h5-bff-integration.md`：H5 端对 BFF 能力的消费说明
 - `docs/verification.md`：逐项验收清单
 
-## 六、工程规范
+## 七、工程规范
 
 ESLint（Vue2/Vue3/React 分环境规则）+ Prettier 统一格式；husky 在 `pre-commit` 运行 lint-staged，在 `commit-msg` 运行 commitlint（Conventional Commits）。根目录 `pnpm lint` 可全量检查。

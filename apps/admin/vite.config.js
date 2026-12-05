@@ -50,7 +50,10 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const useCdn = env.VITE_USE_CDN === '1'
 
+  const base = env.VITE_GITHUB_PAGES === '1' ? '/insurance-frontend-stack/' : '/'
+
   return {
+    base,
     plugins: [
       vue(),
       AutoImport({ resolvers: [ElementPlusResolver()] }),

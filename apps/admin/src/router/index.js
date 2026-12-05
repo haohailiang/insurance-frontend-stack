@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 import { auth, loadPermissions } from '../store/auth'
 import { getToken } from '../api'
 import Layout from '../views/Layout.vue'
@@ -34,8 +34,11 @@ export const constantRoutes = [
   }
 ]
 
+const isGitHubPages = import.meta.env.VITE_GITHUB_PAGES === '1'
 const router = createRouter({
-  history: createWebHistory(),
+  history: isGitHubPages
+    ? createWebHashHistory(import.meta.env.BASE_URL)
+    : createWebHistory(import.meta.env.BASE_URL),
   routes: constantRoutes
 })
 
